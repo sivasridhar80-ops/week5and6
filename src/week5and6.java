@@ -3,17 +3,31 @@ import java.util.Scanner;
 public class week5and6 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int[] table = new int[10];
-        System.out.print("Enter a number to print its multiplication table: ");
-        int num = sc.nextInt();
-        for (int i = 1; i <= 10; i++) {
-            table[i - 1] = num * i;
+        double[] values = new double[10];
+        double total = 0.0;
+        int index = 0;
+        System.out.println("Enter numbers (up to 10). Enter 0 or negative number to stop:");
+        while (true) {
+            System.out.print("Enter value: ");
+            double num = sc.nextDouble();
+            if (num <= 0) {
+                break;
+            }
+            if (index == 10) {
+                System.out.println("Array is full! Stopping input");
+                break;
+            }
+            values[index] = num;
+            index++;
         }
-
-        System.out.println("\n Multiplication Table of " + num);
-        for (int i = 1; i <= 10; i++) {
-            System.out.println(num + " * " + i + " = " + table[i - 1]);
+        for (int i = 0; i < index; i++) {
+            total += values[i];
         }
+        System.out.println("\n Numbers Entered ");
+        for (int i = 0; i < index; i++) {
+            System.out.println(values[i]);
+        }
+        System.out.println("\nTotal = " + total);
         sc.close();
     }
 }
