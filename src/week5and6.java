@@ -3,48 +3,32 @@ import java.util.Scanner;
 
 public class week5and6 {
     public static void main(String[] args) {
-
         Scanner sc = new Scanner(System.in);
-
-        double[] salary = new double[10];
-        double[] service = new double[10];
-        double[] bonus = new double[10];
-        double[] newSalary = new double[10];
-
-        double totalBonus = 0;
-        double totalOldSalary = 0;
-        double totalNewSalary = 0;
-
-        System.out.println("Enter salary and years of service for 10 employees:");
-        for (int i = 0; i < 10; i++) {
-            System.out.print("\nEmployee " + (i + 1) + " salary: ");
-            salary[i] = sc.nextDouble();
-            System.out.print("Years of service: ");
-            service[i] = sc.nextDouble();
-            if (salary[i] <= 0 || service[i] < 0) {
-                System.out.println("Invalid input! Enter again.");
-                i--;
+        int[] age = new int[3];
+        double[] height = new double[3];
+        String[] names = {"Amar", "Akbar", "Anthony"};
+        System.out.println("Enter age and height for Amar, Akbar, and Anthony:");
+        for (int i = 0; i < 3; i++) {
+            System.out.print(names[i] + " age: ");
+            age[i] = sc.nextInt();
+            System.out.print(names[i] + " height: ");
+            height[i] = sc.nextDouble();
+        }
+        int youngestIndex = 0;
+        for (int i = 1; i < 3; i++) {
+            if (age[i] < age[youngestIndex]) {
+                youngestIndex = i;
             }
         }
-        for (int i = 0; i < 10; i++) {
 
-            if (service[i] > 5) {
-                bonus[i] = salary[i] * 0.05;
-            } else {
-                bonus[i] = salary[i] * 0.02;
+        int tallestIndex = 0;
+        for (int i = 1; i < 3; i++) {
+            if (height[i] > height[tallestIndex]) {
+                tallestIndex = i;
             }
-
-            newSalary[i] = salary[i] + bonus[i];
-
-            totalBonus += bonus[i];
-            totalOldSalary += salary[i];
-            totalNewSalary += newSalary[i];
         }
-        System.out.println("\n Company Salary Summary (Zara)");
-        System.out.println("Total old salary payout: " + totalOldSalary);
-        System.out.println("Total bonus payout: " + totalBonus);
-        System.out.println("Total new salary payout: " + totalNewSalary);
-
+        System.out.println("Youngest friend: " + names[youngestIndex]);
+        System.out.println("Tallest friend: " + names[tallestIndex]);
         sc.close();
     }
 }
