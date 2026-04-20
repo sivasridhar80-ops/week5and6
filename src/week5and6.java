@@ -1,34 +1,35 @@
-
 import java.util.Scanner;
-
 public class week5and6 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int[] age = new int[3];
-        double[] height = new double[3];
-        String[] names = {"Amar", "Akbar", "Anthony"};
-        System.out.println("Enter age and height for Amar, Akbar, and Anthony:");
-        for (int i = 0; i < 3; i++) {
-            System.out.print(names[i] + " age: ");
-            age[i] = sc.nextInt();
-            System.out.print(names[i] + " height: ");
-            height[i] = sc.nextDouble();
+        System.out.print("Enter a number: ");
+        int number = sc.nextInt();
+        int maxDigit = 10;
+        int[] digits = new int[maxDigit];
+        int index = 0;
+        int temp = number;
+        while (temp != 0) {
+            if (index == maxDigit) {
+                break;
+            }
+            int digit = temp % 10;
+            digits[index] = digit;
+            temp = temp / 10;
+            index++;
         }
-        int youngestIndex = 0;
-        for (int i = 1; i < 3; i++) {
-            if (age[i] < age[youngestIndex]) {
-                youngestIndex = i;
+        int largest = 0;
+        int secondLargest = 0;
+        for (int i = 0; i < index; i++) {
+            int d = digits[i];
+            if (d > largest) {
+                secondLargest = largest;
+                largest = d;
+            } else if (d > secondLargest && d != largest) {
+                secondLargest = d;
             }
         }
-
-        int tallestIndex = 0;
-        for (int i = 1; i < 3; i++) {
-            if (height[i] > height[tallestIndex]) {
-                tallestIndex = i;
-            }
-        }
-        System.out.println("Youngest friend: " + names[youngestIndex]);
-        System.out.println("Tallest friend: " + names[tallestIndex]);
+        System.out.println("Largest digit: " + largest);
+        System.out.println("Second largest digit: " + secondLargest);
         sc.close();
     }
 }
