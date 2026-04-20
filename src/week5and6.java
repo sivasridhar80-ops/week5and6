@@ -1,35 +1,34 @@
+
 import java.util.Scanner;
 public class week5and6 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter a number: ");
         int number = sc.nextInt();
-        int maxDigit = 10;
-        int[] digits = new int[maxDigit];
+        int temp = Math.abs(number); //-ve no
+        int maxDigits = 10;
+        int[] digits = new int[maxDigits];
         int index = 0;
-        int temp = number;
         while (temp != 0) {
-            if (index == maxDigit) {
+            if (index == maxDigits) {
                 break;
             }
-            int digit = temp % 10;
-            digits[index] = digit;
+            digits[index] = temp % 10;
             temp = temp / 10;
             index++;
         }
-        int largest = 0;
-        int secondLargest = 0;
+
+        int[] frequency = new int[10];
         for (int i = 0; i < index; i++) {
-            int d = digits[i];
-            if (d > largest) {
-                secondLargest = largest;
-                largest = d;
-            } else if (d > secondLargest && d != largest) {
-                secondLargest = d;
+            int digit = digits[i];
+            frequency[digit]++;
+        }
+
+        for (int i = 0; i < 10; i++) {
+            if (frequency[i] > 0) {
+                System.out.println("Digit " + i + " appears " + frequency[i] + " time(s)");
             }
         }
-        System.out.println("Largest digit: " + largest);
-        System.out.println("Second largest digit: " + secondLargest);
         sc.close();
     }
 }
