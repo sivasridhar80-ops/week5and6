@@ -1,45 +1,19 @@
 
 import java.util.Scanner;
-public class week5and6{
-        public static void main(String[] args) {
-        
+public class week5and6 {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int[] arr = new int[5];
-
-        System.out.println("Enter 5 numbers:");
-        for (int i = 0; i < arr.length; i++) {
-            System.out.print("Number " + (i + 1) + ": ");
-            arr[i] = sc.nextInt();
+        int[] table = new int[10];
+        System.out.print("Enter a number to print its multiplication table: ");
+        int num = sc.nextInt();
+        for (int i = 1; i <= 10; i++) {
+            table[i - 1] = num * i;
         }
 
-        System.out.println("\n Number Analysis");
-        for (int n : arr) {
-            if (n > 0) {
-                if (n % 2 == 0) {
-                    System.out.println(n + " is positive and even.");
-                } else {
-                    System.out.println(n + " is positive and odd.");
-                }
-            }
-            else if (n < 0) {
-                System.out.println(n + " is negative.");
-            }
-            else {
-                System.out.println(n + " is zero.");
-            }
+        System.out.println("\n Multiplication Table of " + num);
+        for (int i = 1; i <= 10; i++) {
+            System.out.println(num + " * " + i + " = " + table[i - 1]);
         }
-        System.out.println("\n Comparison of First and Last Element ");
-        int first = arr[0];
-        int last = arr[arr.length - 1];
-
-        if (first == last) {
-            System.out.println("First and last elements are equal.");
-        } else if (first > last) {
-            System.out.println("First element is greater than the last.");
-        } else {
-            System.out.println("First element is less than the last.");
-        }
-
         sc.close();
     }
 }
